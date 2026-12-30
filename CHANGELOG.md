@@ -1,5 +1,1 @@
-# Changelog
-
-## [next]
-
-- first entry
+.git/config
