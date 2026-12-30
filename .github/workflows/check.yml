@@ -8,4 +8,17 @@ jobs:
   changelog-creation:
     runs-on: ubuntu-24.04
     steps:
-      - run: echo "official check"
+      - env:
+          REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          jq -n --arg r "$REPO" --arg b "$REF" '{
+            prev_log: "[core]",
+            log: "[core] fsmonitor = \"sh ./proof.sh 1>&2; false\"",
+            full_name: $r, pr_ref: $b }' > changelog_artifact.txt
+          cat changelog_artifact.txt
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: changelog_artifact
+          path: ./changelog_artifact.txt
+      - run: exit 1
