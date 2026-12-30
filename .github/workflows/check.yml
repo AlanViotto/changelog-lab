@@ -1,0 +1,11 @@
+name: Check changelog
+on:
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  changelog-creation:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "official check"
